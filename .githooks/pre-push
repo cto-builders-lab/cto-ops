@@ -1,0 +1,2 @@
+#!/usr/bin/env bash
+cd "$(git rev-parse --show-toplevel)" && bash tools/check.sh || { echo "push stopped: tools/check.sh failed"; exit 1; }

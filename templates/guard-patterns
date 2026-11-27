@@ -1,0 +1,4 @@
+# Extra live-action patterns for the cto-ops guard, one extended regex per line.
+# Copy to <repo>/.claude/guard-patterns and edit.
+# ssh\s+.*\b(prod|production)\b
+# \bdocker\s+compose\b.*-f\s+\S*prod
