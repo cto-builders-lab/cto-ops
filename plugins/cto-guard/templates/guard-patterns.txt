@@ -1,4 +1,4 @@
-# Extra live-action patterns for the cto-ops guard, one extended regex per line.
-# Copy to <repo>/.claude/guard-patterns and edit.
+# Extra rules for cto-guard, one regex per line. Copy to <repo>/.claude/guard-patterns.
+# Routine by default (passes in trusted mode). Start a line with ! to always ask.
 # ssh\s+.*\b(prod|production)\b
-# \bdocker\s+compose\b.*-f\s+\S*prod
+# !\bdocker\s+compose\b.*-f\s+\S*prod.*\bdown\b

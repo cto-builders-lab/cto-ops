@@ -32,6 +32,8 @@ def protected(path):
         return "git hook " + base
     if any(path.endswith(c) for c in CLAUDE_FILES):
         return "Claude settings"
+    if os.path.join(".config", "cto-guard") in path:
+        return "cto-guard config"
     return None
 
 

@@ -15,11 +15,43 @@ claude plugin marketplace add cto-builders-lab/cto-ops
 claude plugin install cto-guard@cto-ops
 ```
 
-## Tune
+## Modes
 
-- Repo rules: one regex per line in `<repo>/.claude/guard-patterns` ([template](templates/guard-patterns.txt)).
-- Off for one session: start with `CTO_GUARD=off claude`. Claude cannot switch it off from inside a command.
-- In an unattended cloud run a guarded action waits for a person.
+| Mode | Routine delivery (merge, push to main or release, tag, release, deploy, secret put, image push) | Dangerous (force push to a protected branch, remote DB write, secret delete, access change, publish, infra, destructive SQL, hook bypass) |
+|---|---|---|
+| `on` (default) | asks | asks |
+| `trusted` | passes, written to the audit log | asks |
+| `off` | passes | passes |
+
+Pick a mode in your own config, `~/.config/cto-guard/config.json`:
+
+```json
+{ "mode": "trusted" }
+```
+
+Narrow what trusted mode lets through with rule ids: `merge`, `push-protected`, `tag-push`, `release`, `deploy`, `secret-put`, `image-push`, `cluster`, `force-push`, `d1-remote-read`.
+
+```json
+{ "mode": "trusted", "trust": ["merge", "push-protected", "deploy"] }
+```
+
+Or set it for one session: `CTO_GUARD=trusted claude` (or `on`, `off`). The environment wins over the file.
+
+Claude cannot change the mode: commands that set `CTO_GUARD` or touch the guard config are always asked, and so are edits to the config file. A repository can add rules but never relax the guard.
+
+Passed actions in trusted mode are appended to `~/.local/state/cto-guard/audit.log`, one JSON line each, so you can review what a long task merged, pushed or deployed.
+
+## Precise matching
+
+- A push asks only when its target is `main`, `master`, `production`, `prod` or `release/*`, read from the refspec, or from the current branch for a bare `git push`. `feature/main-menu` does not match.
+- Chained commands are checked part by part, so `git push && cd main` does not match.
+- Remote D1 queries are split: reads are routine, writes and `--file` runs are dangerous.
+
+## Repo rules
+
+One regex per line in `<repo>/.claude/guard-patterns` ([template](templates/guard-patterns.txt)). Rules are routine by default. Start a line with `!` to make it dangerous (always asked).
+
+In an unattended cloud run an asked action waits for a person.
 
 ## What runs on your machine
 
@@ -36,7 +68,7 @@ Readable Python and shell only. Requires `python3`.
 ## Test
 
 ```sh
-bash evals/guard_test.sh   # 26 cases
+bash evals/guard_test.sh   # 54 cases across on, trusted, off and the config file
 ```
 
 ## License
