@@ -1,0 +1,21 @@
+{
+  "name": "cto-ops",
+  "version": "0.3.0",
+  "description": "Delivery skills for Claude Code: change impact, API contracts, UI flow audit, commit messages, deploy and verify, ship readiness, MCP and skill reviews, Bangla text.",
+  "author": {
+    "name": "CTO Office"
+  },
+  "homepage": "https://github.com/cto-builders-lab/cto-ops",
+  "repository": "https://github.com/cto-builders-lab/cto-ops",
+  "license": "MIT",
+  "icon": ".claude-plugin/icon.png",
+  "keywords": [
+    "delivery",
+    "deploy",
+    "verification",
+    "code-review",
+    "api-contract",
+    "release",
+    "bangla"
+  ]
+}

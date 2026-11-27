@@ -35,7 +35,7 @@ Also check the repo for an existing script or Make or just target that does the 
 
 Before using or copying a skill, plugin or script from the internet:
 
-- Read every file. Note hooks, scripts, network calls, installs (`npx`, `pip install`, `curl | sh`), writes outside the repo, and anything run on every tool call.
+- Read every file. Note hooks, scripts, network calls, package installs, shell commands that fetch and run remote code, writes outside the repo, and anything run on every tool call.
 - Check the licence. If it requires a notice, either keep the notice or write our own version from the idea.
 - Take the idea, not the package: write it in our format, with our rules (no AI attribution, plain sentences, gates in scripts).
 

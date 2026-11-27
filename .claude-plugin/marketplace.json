@@ -4,15 +4,22 @@
     "name": "CTO Office"
   },
   "metadata": {
-    "description": "Delivery skills and safety guards for Claude Code.",
-    "version": "0.2.0"
+    "description": "Delivery skills and guard hooks for Claude Code.",
+    "version": "0.3.0"
   },
   "plugins": [
     {
       "name": "cto-ops",
-      "source": "./",
-      "description": "PIBCDVRT delivery skills (change impact, API contracts, UI flow audit, commit messages, deploy and verify, ship readiness, MCP and skill reviews, Bangla text) with live-action and check-config guards.",
-      "version": "0.2.0",
+      "source": "./plugins/cto-ops",
+      "description": "Delivery skills for Claude Code: change impact, API contracts, UI flow audit, commit messages, deploy and verify, ship readiness, MCP and skill reviews, Bangla text.",
+      "version": "0.3.0",
+      "license": "MIT"
+    },
+    {
+      "name": "cto-guard",
+      "source": "./plugins/cto-guard",
+      "description": "Guard hooks for Claude Code: ask before live actions (production deploys, protected pushes, merges, remote database writes, hook bypasses) and before loosening lint, test or hook configs.",
+      "version": "0.3.0",
       "license": "MIT"
     }
   ]

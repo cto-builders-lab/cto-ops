@@ -1,0 +1,17 @@
+{
+  "name": "cto-guard",
+  "version": "0.3.0",
+  "description": "Guard hooks for Claude Code: ask before live actions (production deploys, protected pushes, merges, remote database writes, hook bypasses) and before loosening lint, test or hook configs.",
+  "author": {
+    "name": "CTO Office"
+  },
+  "homepage": "https://github.com/cto-builders-lab/cto-ops",
+  "repository": "https://github.com/cto-builders-lab/cto-ops",
+  "license": "MIT",
+  "keywords": [
+    "guardrails",
+    "hooks",
+    "safety",
+    "deploy"
+  ]
+}
