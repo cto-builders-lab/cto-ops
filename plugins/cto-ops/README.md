@@ -38,7 +38,7 @@ Next: promote v1.8.2 to production
 
 ## Data and privacy
 
-The skills send no data anywhere and store nothing outside your repo. Commands Claude runs while following them use your own tools: `git` against your own remote, and `curl` against the URLs you put in `DEPLOY.md`. `mcp-review` and `skill-audit` read only project files unless you point them at other folders.
+The skills send no data anywhere and store nothing outside your repo. Commands Claude runs while following them use your own tools: `git` against your own remote, and HTTP requests to the URLs you put in `DEPLOY.md`. `mcp-review` and `skill-audit` read only project files unless you point them at other folders.
 
 ## License
 

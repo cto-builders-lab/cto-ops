@@ -52,8 +52,8 @@ Run each check and print `ok` or `FAIL` per line. Any FAIL stops the run: report
 
 | Check | Command | Pass when |
 |---|---|---|
-| Health | `curl -sS -o /dev/null -m 20 -w '%{http_code} %{time_total}' <url><health>` | 2xx or 3xx |
-| Version | `curl -sS -m 20 <url><version>` | output contains the short commit sha |
+| Health | Request `<url><health>` with a 20 second timeout and read the status code and response time | 2xx or 3xx |
+| Version | Request `<url><version>` and read the body | body contains the short commit sha |
 | Smoke | the smoke command from the contract, if any | passes |
 
 A failed verify is a failed deploy. Say so plainly and give the rollback command from the contract. Do not roll back without a yes.

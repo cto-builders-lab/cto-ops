@@ -4,7 +4,7 @@ type: deploy
 project: <project-name>
 notify: "#deployments"
 tests: "npm test"
-smoke: "npx playwright test --grep @smoke"
+smoke: "<smoke test command, for example npm run test:smoke>"
 environments:
   staging:
     branch: staging
