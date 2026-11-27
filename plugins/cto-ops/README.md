@@ -4,6 +4,21 @@ Delivery skills for Claude Code. Built around one loop that most software work f
 
 This plugin is skills only: Markdown instructions and a template. It runs no hooks or scripts of its own. For guard hooks that ask before live actions, add the companion plugin `cto-guard` from the same repository.
 
+## Install
+
+In Claude Code:
+
+```
+/plugin install cto-ops --marketplace cto-builders-lab/cto-ops
+```
+
+Or from a terminal:
+
+```sh
+claude plugin marketplace add cto-builders-lab/cto-ops
+claude plugin install cto-ops@cto-ops
+```
+
 ## Skills
 
 Describe the job and Claude picks the skill, or type `/<name>`. Skills marked **manual** start only when you type the command.
@@ -39,6 +54,10 @@ Next: promote v1.8.2 to production
 ## Data and privacy
 
 The skills send no data anywhere and store nothing outside your repo. Commands Claude runs while following them use your own tools: `git` against your own remote, and HTTP requests to the URLs you put in `DEPLOY.md`. `mcp-review` and `skill-audit` read only project files unless you point them at other folders.
+
+## Privacy
+
+See [PRIVACY.md](PRIVACY.md). Short version: no data collected, sent or stored.
 
 ## License
 

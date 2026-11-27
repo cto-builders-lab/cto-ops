@@ -11,8 +11,8 @@
     {
       "name": "cto-ops",
       "source": "./plugins/cto-ops",
-      "description": "Delivery skills for Claude Code: change impact, API contracts, UI flow audit, commit messages, deploy and verify, ship readiness, MCP and skill reviews, Bangla text.",
-      "version": "0.3.1",
+      "description": "Ten delivery skills for shipping safely: change impact, API contracts, UI flow audit, commit messages, deploy and verify, ship readiness, MCP and skill reviews, and Bangla text handling.",
+      "version": "0.3.2",
       "license": "MIT"
     },
     {
