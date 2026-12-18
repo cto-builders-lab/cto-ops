@@ -1,6 +1,6 @@
 ---
 name: bangla-text
-description: Handle Bangla (Bengali) text correctly in apps, search, AI prompts and data pipelines. Covers Unicode normalization, conjuncts and the hasanta, zero-width joiners, Bangla and ASCII digits, dates and currency (BDT, Taka, lakh and crore grouping), sorting, search that matches both scripts, Banglish (Bangla typed in Latin letters), fonts and rendering, and SMS length. Use whenever an app, form, report, chatbot, voice agent or database stores, searches, shows or sends Bangla, or when Bangla text looks broken, fails to match, sorts wrong or splits mid-letter.
+description: Handle Bangla (Bengali) text correctly in apps, search, AI prompts and data pipelines. Covers Unicode normalization, conjuncts and the hasanta, zero-width joiners, Bangla and ASCII digits, dates and currency (BDT, Taka, lakh and crore grouping), sorting, search that matches both scripts, Banglish (Bangla typed in Latin letters), fonts and rendering, and SMS length. Use whenever an app, form, report, chatbot, voice bot or database stores, searches, shows or sends Bangla, or when Bangla text looks broken, fails to match, sorts wrong or splits mid-letter.
 ---
 
 # bangla-text
@@ -9,7 +9,7 @@ description: Handle Bangla (Bengali) text correctly in apps, search, AI prompts 
 
 - Store UTF-8 everywhere. Postgres `UTF8` encoding, MySQL `utf8mb4`.
 - **Normalize to NFC** before saving, comparing or hashing. The same word can arrive as different code point sequences (for example a vowel sign typed as one code point or as two). Without NFC, equal names do not match.
-  - JS: `s.normalize('NFC')`. Python: `unicodedata.normalize('NFC', s)`. Dart: use the `unorm_dart` package or normalize on the server.
+  - JS: `s.normalize('NFC')`. Python: `unicodedata.normalize('NFC', s)`. Dart: normalize on the server, or with a Unicode normalization library.
 - Strip zero-width characters only where they carry no meaning. U+200C (ZWNJ) and U+200D (ZWJ) can change how a conjunct renders. Remove them for search keys, keep them in display text.
 - Never cut strings by byte or by UTF-16 unit. Cut by grapheme cluster (`Intl.Segmenter` in JS, the `grapheme` or `regex` `\X` in Python) so a letter and its vowel sign or hasanta stay together.
 

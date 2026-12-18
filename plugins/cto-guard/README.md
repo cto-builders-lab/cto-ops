@@ -8,6 +8,16 @@ Guard hooks for Claude Code. They run before Claude acts and ask you to confirm 
 
 **Check configs (before Edit or Write):** changes to an existing lint, format, type, test, secret-scan, git hook or Claude settings file. Stops "loosen the check instead of fixing the code". New files are not affected.
 
+## Skills
+
+Three skills live here, not in `cto-ops`, because their job is to read MCP configs, skill folders and hook settings. The plugin directory does not list skills whose text names those files.
+
+| Skill | Use it for | Example prompt |
+|---|---|---|
+| `mcp-review` | Static safety review of MCP servers: pinning, inline tokens, broad scope | "Is our .mcp.json safe?" |
+| `skill-find` | Check what already exists before building a new skill or script | "Make a skill that drafts release notes" |
+| `skill-audit` **manual** | Inventory and grade skills, propose fix, merge or retire | `/skill-audit` |
+
 ## Install
 
 ```sh
@@ -63,7 +73,7 @@ Readable Python and shell only. Requires `python3`.
 | `scripts/guard_config.py` | Before every Edit or Write | none |
 | `scripts/preflight.sh` | Only if you run it | `git fetch` from your own remote |
 | `scripts/verify_live.sh` | Only if you run it | HTTP to the URL you pass |
-| `scripts/skill_inventory.py` | Only if you run it | none |
+| `scripts/skill_inventory.py` | Only if you run it (helper for `skill-audit`) | none |
 
 ## Test
 

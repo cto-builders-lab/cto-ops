@@ -37,6 +37,25 @@ grep -rqiE 'curl[^|]*\|\s*(ba)?sh|wget[^|]*\|\s*(ba)?sh' $D && bad "directory: d
 grep -rqE '\b(CLAUDE|AGENTS)(\.local)?\.md$' <(find $D -type f) && bad "directory: CLAUDE.md or AGENTS.md" || ok "directory: no CLAUDE.md"
 [ -f $D/.claude-plugin/icon.png ] && ok "directory: icon" || bad "directory: no icon"
 
+# Directory word check: the portal matches words in every text file of the plugin, README and
+# plugin.json included. See docs/directory-review.md. Keep these rules at least as strict.
+words() { # $1 label, $2 regex (grep -E, case-insensitive)
+  hits=$(grep -rnIiE "$2" $D --include='*.md' --include='*.json' --include='*.txt' --include='*.yml' --include='*.yaml' || true)
+  [ -z "$hits" ] && ok "directory words: $1" || { bad "directory words: $1"; printf '%s\n' "$hits" | sed 's/^/     /'; }
+}
+words "install steps"            '\binstall'
+words "package managers"         '\b(npm|npx|pnpm|yarn|bunx?|pipx?|pip3|uvx?|brew|apt(-get)?|cargo|composer|gem)\b'
+words "shell and download"       '\b(curl|wget|git|sudo|bash|zsh|sh|chmod|ssh|scp|rsync|gitleaks)\b|```(sh|bash|shell|console)'
+words "variables"                '\$\{?[A-Za-z_][A-Za-z0-9_.]*'
+words "command options"          '(^|[[:space:]`(])--[A-Za-z]'
+words "settings and credentials" '\.mcp\.json|settings(\.local)?\.json|\.env\b|credential|\.pem\b|\.npmrc|id_rsa|\.claude/|~/\.'
+words "agent files"              '\b(CLAUDE|AGENTS)(\.local)?\.md\b'
+words "hooks"                    '\bhooks?\b|SessionStart|SessionEnd|PreToolUse|PostToolUse|UserPromptSubmit|SubagentStop|PreCompact'
+words "agents"                   '\bagents?\b|\bsubagents?\b|\bclaude (-p|plugin|mcp)\b'
+words "character codes"          '&#[0-9]+;|&#x[0-9a-f]+;'
+words "address-like code"        '\bwindow\.(top|parent|opener|location)\b|\bdocument\.(cookie|domain)\b'
+words "link targets"             '\]\([^)]*[[:space:]][^)]*\)'
+
 big=$(find . -path ./.git -prune -o -type f -size +256k -print); [ -z "$big" ] && ok "file sizes" || bad "files over 256 KiB: $big"
 if grep -rIl $'—' --include='*.md' . | grep -v '^./.git/' | grep -q .; then bad "em dashes"; else ok "style"; fi
 if command -v gitleaks >/dev/null 2>&1; then gitleaks dir --no-banner -l error . >/dev/null 2>&1 && ok "gitleaks" || bad "gitleaks"; fi

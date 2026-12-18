@@ -1,8 +1,8 @@
 {
   "name": "cto-ops",
   "displayName": "CTO Ops",
-  "version": "0.3.2",
-  "description": "Ten delivery skills for shipping safely: change impact, API contracts, UI flow audit, commit messages, deploy and verify, ship readiness, MCP and skill reviews, and Bangla text handling.",
+  "version": "0.4.0",
+  "description": "Seven delivery skills for shipping safely: change impact, API contracts, UI flow audit, commit messages, deploy and verify, ship readiness, and Bangla text handling.",
   "author": {
     "name": "CTO Office"
   },

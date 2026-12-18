@@ -20,10 +20,7 @@ One contract file decides the shape of the API. Code on both sides follows it.
    - Safe: new endpoint, new optional field, new enum value the clients ignore.
    - Breaking: removed or renamed field, type change, new required field, changed status code, tighter validation.
 3. **Breaking change?** Version it (`/v2`, or a new field next to the old one), keep the old shape through a stated window, and list every client that must move.
-4. **Generate types.** Examples:
-   - TypeScript: `npx openapi-typescript api/openapi.yaml -o src/api/types.ts`
-   - Dart and Flutter: `openapi-generator-cli generate -g dart-dio`
-   - Go: `oapi-codegen`
+4. **Generate types** with the generator the repo already uses for each client language. Common choices: openapi-typescript for TypeScript, OpenAPI Generator with the dart-dio target for Dart and Flutter, oapi-codegen for Go.
    Pin the generator version in the repo. Commit the generated files or generate in the build, never both.
 5. **Implement the server** to match.
 6. **Verify the server against the contract** with real requests (schema validation in tests, or a contract test tool the repo already uses).
@@ -43,6 +40,6 @@ Contract: <file>
 Change: safe | breaking
 Clients affected: <web, android, ios, partner, ...>
 Generated: <files>
-Server verified: <test or command>
+Server verified: <test that proves it>
 Migration window: <for breaking changes>
 ```

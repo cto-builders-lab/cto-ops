@@ -3,24 +3,24 @@ title: Deploy contract
 type: deploy
 project: <project-name>
 notify: "#deployments"
-tests: "npm test"
-smoke: "<smoke test command, for example npm run test:smoke>"
+tests: "<how this repo runs its tests>"
+smoke: "<how this repo runs its smoke tests, or none>"
 environments:
   staging:
     branch: staging
-    deploy: "<staging deploy command>"
+    deploy: "<staging deploy step>"
     url: https://stg.example.com
     health: /healthz
     version: /version
-    rollback: "<staging rollback command>"
+    rollback: "<staging rollback step>"
   production:
     rule: promote a verified staging tag only
-    deploy: "<production deploy command or release tool>"
-    backup: "<command that writes a readable pre-deploy dump and prints its path>"
+    deploy: "<production deploy step or release tool>"
+    backup: "<step that writes a readable pre-deploy dump and prints its path>"
     url: https://example.com
     health: /healthz
     version: /version
-    rollback: "<production rollback command>"
+    rollback: "<production rollback step>"
 ---
 
 # Deploy contract
@@ -37,5 +37,5 @@ The `deploy-verify` skill (plugin `cto-ops`) reads the frontmatter above. Keep i
 
 ## Notes
 
-- Secrets live in the platform (Cloudflare, GitHub Actions, cloud environment), never in this file.
+- Secrets live in the hosting platform or the CI secret store, never in this file.
 - `/version` returns the deployed commit sha so a deploy can be proved, not assumed.

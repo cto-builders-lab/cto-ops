@@ -7,56 +7,56 @@ argument-hint: "[staging|production] [notes]"
 
 # deploy-verify
 
-Target environment: `$ARGUMENTS` (default `staging`).
+Target environment: the one the person names after the skill name. Default `staging`.
 
 ## 1. Read the contract
 
-Read `devops/DEPLOY.md`. Its frontmatter names, per environment: the branch or tag rule, the deploy command, the backup command (production), the base URL, the health path, the version path, the rollback command, and the test and smoke commands.
+Read `devops/DEPLOY.md`. Its frontmatter names, per environment: the branch or tag rule, the deploy step, the backup step (production), the base URL, the health path, the version path, the rollback step, and how to run the tests and smoke tests.
 
-If the file is missing, stop. Offer to create it from `templates/DEPLOY.md` in this plugin, filled from what the repo already shows (package scripts, deploy config files, existing devops notes). Do not guess a deploy command.
+If the file is missing, stop. Offer to create it from `templates/DEPLOY.md` in this plugin, filled from what the repo already shows (package scripts, deploy config, existing devops notes). Do not guess a deploy step.
 
 ## 2. Commit (C)
 
-- Show `git status` and a one-line summary of the diff.
+- Show the working tree status and a one-line summary of the diff.
 - Commit in a human voice: what changed and why. No AI attribution, no Co-Authored-By, no "Generated with".
-- Never commit `.env`, keys, `.secrets/` or `*.pem`.
+- Never commit secrets: environment files, private keys, certificates or secret folders.
 
 ## 3. Preflight
 
 Run each check and print `ok` or `FAIL` per line. Any FAIL stops the run: report it and the fix, do not work around it.
 
-| Check | Command | Pass when |
+| Check | What to look at | Pass when |
 |---|---|---|
-| Contract | `test -f devops/DEPLOY.md` | file exists |
-| Clean tree | `git status --porcelain` | no output |
-| Where | `git rev-parse --abbrev-ref HEAD` and `git rev-parse --short HEAD` | branch matches the contract |
-| Up to date | `git fetch origin` then `git rev-list --left-right --count @{u}...HEAD` | first number is 0 |
-| Pushed | same command | second number is 0, or push first |
-| No attribution | `git log -1 --format=%B` | no Co-Authored-By for an AI tool, no "Generated with" |
-| Secrets | `gitleaks git --log-opts=-1 .` if gitleaks is installed | no findings |
-| Production only: tag | `git describe --exact-match --tags HEAD` | prints a release tag |
-| Production only: backup | read the contract | `backup:` names a command |
+| Contract | `devops/DEPLOY.md` | file exists |
+| Clean tree | working tree status | nothing uncommitted |
+| Where | current branch and short commit sha | branch matches the contract |
+| Up to date | fetch the remote, then count commits behind and ahead of the upstream branch | 0 behind |
+| Pushed | same count | 0 ahead, or push first |
+| No attribution | the last commit message | no Co-Authored-By for an AI tool, no "Generated with" |
+| Secrets | the last commit, with the secret scanner the repo uses, if any | no findings |
+| Production only: tag | HEAD | sits exactly on a release tag |
+| Production only: backup | the contract | `backup:` names a step |
 
 ## 4. Deploy (D)
 
-- Run the tests command from the contract. Red tests stop the run.
-- Staging: run the staging deploy command.
+- Run the tests named in the contract. Red tests stop the run.
+- Staging: run the staging deploy step.
 - Production: only when all of these hold:
   1. The same commit is live and verified on staging.
   2. HEAD is on a release tag.
-  3. The backup command ran and its output names a readable dump. Show its path.
+  3. The backup step ran and its output names a readable dump. Show its path.
   4. The person said yes in this session to this production deploy.
-- If the repo has its own release tool (for example a `devops/bin/release` script), use it instead of raw commands.
+- If the repo has its own release tool, use it in place of raw steps.
 
 ## 5. Verify (V)
 
-| Check | Command | Pass when |
+| Check | What to look at | Pass when |
 |---|---|---|
 | Health | Request `<url><health>` with a 20 second timeout and read the status code and response time | 2xx or 3xx |
 | Version | Request `<url><version>` and read the body | body contains the short commit sha |
-| Smoke | the smoke command from the contract, if any | passes |
+| Smoke | the smoke tests from the contract, if any | pass |
 
-A failed verify is a failed deploy. Say so plainly and give the rollback command from the contract. Do not roll back without a yes.
+A failed verify is a failed deploy. Say so plainly and give the rollback step from the contract. Do not roll back without a yes.
 
 ## 6. Report
 

@@ -2,26 +2,11 @@
 
 Delivery skills for Claude Code. Built around one loop that most software work follows: **PIBCDVRT**, said "Pib-See, Divert!" (Plan It, Build Clean, then DiVeRT): Plan, Issues, Build, Commit, Deploy, Verify, Report, Tell.
 
-This plugin is skills only: Markdown instructions and a template. It runs no hooks or scripts of its own. For guard hooks that ask before live actions, add the companion plugin `cto-guard` from the same repository.
-
-## Install
-
-In Claude Code:
-
-```
-/plugin install cto-ops --marketplace cto-builders-lab/cto-ops
-```
-
-Or from a terminal:
-
-```sh
-claude plugin marketplace add cto-builders-lab/cto-ops
-claude plugin install cto-ops@cto-ops
-```
+This plugin is skills only: Markdown instructions and a template. It runs nothing of its own.
 
 ## Skills
 
-Describe the job and Claude picks the skill, or type `/<name>`. Skills marked **manual** start only when you type the command.
+Describe the job and Claude picks the skill, or type `/<name>`. Skills marked **manual** start only when you type their name.
 
 | Skill | Step | Use it for | Example prompt |
 |---|---|---|---|
@@ -31,14 +16,11 @@ Describe the job and Claude picks the skill, or type `/<name>`. Skills marked **
 | `commit-message` | Commit | Conventional Commit message from the staged diff, human voice, no AI attribution | "Write the commit message" |
 | `deploy-verify` **manual** | Deploy, Verify | Commit, preflight, deploy staging then production, prove it is live, short report | `/deploy-verify staging` |
 | `ship-readiness` | Verify | Go or no-go for a release from local evidence, with blocks and risks | "Is this ready for the client demo?" |
-| `mcp-review` | General | Static safety review of MCP servers: pinning, inline tokens, broad scope | "Is our .mcp.json safe?" |
-| `skill-find` | General | Check what already exists before building a new skill or script | "Make a skill that drafts release notes" |
-| `skill-audit` **manual** | General | Inventory and grade skills, propose fix, merge or retire | `/skill-audit` |
 | `bangla-text` | Build | Bangla text done right: NFC, digits, BDT and lakh grouping, search, sorting, fonts, SMS length | "Bangla names don't match in search" |
 
 ## deploy-verify
 
-1. Add `devops/DEPLOY.md` to your repo. Start from [`templates/DEPLOY.md`](templates/DEPLOY.md): deploy, backup and rollback commands, URLs, health and version paths, test and smoke commands.
+1. Add `devops/DEPLOY.md` to your repo. Start from [templates/DEPLOY.md](templates/DEPLOY.md): deploy, backup and rollback steps, URLs, health and version paths, how to run tests and smoke tests.
 2. `/deploy-verify staging`: commit (asks first), preflight checks, tests, deploy, health and version check, smoke tests, report.
 3. `/deploy-verify production`: only after staging is verified. Needs a release tag, a backup that names a readable dump, and your yes.
 
@@ -53,9 +35,7 @@ Next: promote v1.8.2 to production
 
 ## Data and privacy
 
-The skills send no data anywhere and store nothing outside your repo. Commands Claude runs while following them use your own tools: `git` against your own remote, and HTTP requests to the URLs you put in `DEPLOY.md`. `mcp-review` and `skill-audit` read only project files unless you point them at other folders.
-
-## Privacy
+The skills send no data anywhere and store nothing outside your repo. When Claude follows them it uses your own tools: version control against your own remote, and web requests to the URLs you put in `DEPLOY.md`.
 
 See [PRIVACY.md](PRIVACY.md). Short version: no data collected, sent or stored.
 

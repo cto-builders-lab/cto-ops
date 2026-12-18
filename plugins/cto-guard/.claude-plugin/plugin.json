@@ -1,7 +1,7 @@
 {
   "name": "cto-guard",
-  "version": "0.4.0",
-  "description": "Guard hooks for Claude Code: ask before live actions (production deploys, protected pushes, merges, remote database writes, hook bypasses) and before loosening lint, test or hook configs.",
+  "version": "0.5.0",
+  "description": "Guards for Claude Code: ask before live actions (production deploys, protected pushes, merges, remote database writes, hook bypasses) and before loosening lint, test or hook configs. Also holds the MCP review, skill find and skill audit skills.",
   "author": {
     "name": "CTO Office"
   },
@@ -12,6 +12,8 @@
     "guardrails",
     "hooks",
     "safety",
-    "deploy"
+    "deploy",
+    "mcp",
+    "skills"
   ]
 }

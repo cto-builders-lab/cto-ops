@@ -5,21 +5,21 @@
   },
   "metadata": {
     "description": "Delivery skills and guard hooks for Claude Code.",
-    "version": "0.4.0"
+    "version": "0.5.0"
   },
   "plugins": [
     {
       "name": "cto-ops",
       "source": "./plugins/cto-ops",
-      "description": "Ten delivery skills for shipping safely: change impact, API contracts, UI flow audit, commit messages, deploy and verify, ship readiness, MCP and skill reviews, and Bangla text handling.",
-      "version": "0.3.2",
+      "description": "Seven delivery skills for shipping safely: change impact, API contracts, UI flow audit, commit messages, deploy and verify, ship readiness, and Bangla text handling.",
+      "version": "0.4.0",
       "license": "MIT"
     },
     {
       "name": "cto-guard",
       "source": "./plugins/cto-guard",
-      "description": "Guard hooks for Claude Code: ask before live actions (production deploys, protected pushes, merges, remote database writes, hook bypasses) and before loosening lint, test or hook configs.",
-      "version": "0.4.0",
+      "description": "Guards for Claude Code: ask before live actions (production deploys, protected pushes, merges, remote database writes, hook bypasses) and before loosening lint, test or hook configs. Also holds the MCP review, skill find and skill audit skills.",
+      "version": "0.5.0",
       "license": "MIT"
     }
   ]
