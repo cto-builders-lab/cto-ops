@@ -1,9 +1,10 @@
 {
   "name": "cto-guard",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "Guards for Claude Code: ask before live actions (production deploys, protected pushes, merges, remote database writes, hook bypasses) and before loosening lint, test or hook configs. Also holds the MCP review, skill find and skill audit skills.",
   "author": {
-    "name": "CTO Office"
+    "name": "Mosthofa Imran",
+    "url": "https://mosthofaimran.com"
   },
   "homepage": "https://github.com/cto-builders-lab/cto-ops",
   "repository": "https://github.com/cto-builders-lab/cto-ops",

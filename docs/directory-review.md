@@ -2,6 +2,12 @@
 
 A record of what the Claude plugin directory refused and what we changed to meet its rules. Newest review first.
 
+## After listing: author and owner (0.4.1, 0.5.1)
+
+cto-ops 0.4.0 passed and went live, but the listing showed "Unknown developer" and a generic icon. `author` and `owner` said "CTO Office", an internal name. They now say Mosthofa Imran, with `url` https://mosthofaimran.com, in both plugin manifests and the marketplace `owner`. The three LICENSE files name the same copyright holder.
+
+If the listing still shows "Unknown developer" after this version, the line comes from the publisher profile or organization verification in the portal, not from `plugin.json`.
+
 ## Review 2: cto-ops 0.3.2, refused
 
 **Result:** Validation has warnings. Directory policy failed. The appeal window runs to 10 June 2027. We did not appeal: we fixed the plugin and pushed a new version, which closes any open appeal.

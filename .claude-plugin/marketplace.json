@@ -1,25 +1,26 @@
 {
   "name": "cto-ops",
   "owner": {
-    "name": "CTO Office"
+    "name": "Mosthofa Imran",
+    "url": "https://mosthofaimran.com"
   },
   "metadata": {
     "description": "Delivery skills and guard hooks for Claude Code.",
-    "version": "0.5.0"
+    "version": "0.5.1"
   },
   "plugins": [
     {
       "name": "cto-ops",
       "source": "./plugins/cto-ops",
       "description": "Seven delivery skills for shipping safely: change impact, API contracts, UI flow audit, commit messages, deploy and verify, ship readiness, and Bangla text handling.",
-      "version": "0.4.0",
+      "version": "0.4.1",
       "license": "MIT"
     },
     {
       "name": "cto-guard",
       "source": "./plugins/cto-guard",
       "description": "Guards for Claude Code: ask before live actions (production deploys, protected pushes, merges, remote database writes, hook bypasses) and before loosening lint, test or hook configs. Also holds the MCP review, skill find and skill audit skills.",
-      "version": "0.5.0",
+      "version": "0.5.1",
       "license": "MIT"
     }
   ]
